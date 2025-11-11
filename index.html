@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucen17 — Inflo Router Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Lucen17 — <span class="muted">Inflo Router</span></h1>
+    <div class="signal-bubble" id="signalBubble">
+      <span class="dot" id="coreDot">•</span>
+      <span class="flow-index" id="flowIdx">--%</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="core" class="active">Core</button>
+    <button data-tab="divisions">Divisions</button>
+    <button data-tab="gates">Gates</button>
+  </nav>
+
+  <main>
+    <section id="core" class="panel active">
+      <div class="card">
+        <h2>Lens</h2>
+        <div class="row">
+          <textarea id="lensInput" placeholder="Type a reflection, note, or message…"></textarea>
+          <div class="side">
+            <label class="lbl">Route to division</label>
+            <select id="divisionSelect">
+              <option value="core">Core</option>
+              <option value="fieldOps">Field Ops</option>
+              <option value="selfSustain">Self Sustain</option>
+              <option value="mindRhythm">Mind Rhythm</option>
+              <option value="educationFlow">Education Flow</option>
+              <option value="creativeCore">Creative Core</option>
+              <option value="socialWeave">Social Weave</option>
+              <option value="financeOps">Finance Ops</option>
+              <option value="systems">Systems</option>
+            </select>
+            <button id="logBtn">Log to Lucen Memory</button>
+          </div>
+        </div>
+
+        <div class="beam" id="beam"></div>
+
+        <div class="row">
+          <div class="subcard">
+            <h3>Backend</h3>
+            <input id="apiBase" placeholder="https://your-backend.onrender.com">
+            <button id="saveApi">Save</button>
+            <div class="help">Leave empty to run local-only.</div>
+          </div>
+
+          <div class="subcard">
+            <h3>Lucen Memory
+              <select id="memoryMode">
+                <option value="local">💻 Local</option>
+                <option value="global">🌍 Global</option>
+              </select>
+            </h3>
+            <div id="memoryList" class="list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="divisions" class="panel">
+      <div class="card">
+        <h2>Division Router</h2>
+        <p class="muted">Each division routes packets. No manual inputs here.</p>
+        <div id="divisionsWrap" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="gates" class="panel">
+      <div class="card">
+        <div class="row align-center space-between">
+          <h2>Gates</h2>
+          <div class="row">
+            <input id="newGateName" placeholder="Add gate/module (e.g., LearnLume:Maths)">
+            <button id="addGateBtn">Add Gate</button>
+          </div>
+        </div>
+        <div id="gateList" class="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot muted">Lucen17 · Inflo Router Edition — 2025</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
